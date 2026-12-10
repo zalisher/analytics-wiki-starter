@@ -11,13 +11,13 @@
    git clone https://github.com/zalisher/analytics-wiki-starter.git my-analytics-hq
    cd my-analytics-hq
    ```
-2. Отвяжите папку от стартового репозитория (удалите старую историю `.git`), чтобы начать свой чистый репозиторий:
-   - **macOS / Linux:** `rm -rf .git`
-   - **Windows (PowerShell):** `Remove-Item -Recurse -Force .git`
+2. Отвяжите папку от стартового репозитория (файлы не трогаются — удаляется только ссылка `origin`):
+   ```bash
+   git remote remove origin
+   ```
 3. Откройте папку `my-analytics-hq` в Cursor (**File → Open Folder**) → панель **Source Control** (`Cmd+Shift+G` / `Ctrl+Shift+G`):
-   - Нажмите **Initialize Repository**
-   - Нажмите `+` (**Stage All Changes**) → напишите `init analytics repo` → **Commit**
    - Нажмите **Publish Branch** → выберите **Publish to GitHub private repository**
+   - Откройте ссылку на GitHub и убедитесь, что репозиторий помечен как **Private**
 4. Включите локальный git-хук `pre-commit` (проверка секретов и линтер вики перед каждым коммитом):
    ```bash
    chmod +x .githooks/pre-commit
