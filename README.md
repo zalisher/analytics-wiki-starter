@@ -1,24 +1,27 @@
 # analytics-wiki-starter
 
-Стартовый шаблон личного репозитория продуктового аналитика в формате **OpenWiki** (к Лекции 2 курса «AI в работе продуктового аналитика»).
+Стартовый репозиторий продуктового аналитика в формате **OpenWiki** (к Лекции 2 курса «AI в работе продуктового аналитика»).
 
-Внутри только чистая структура, правила агента (`AGENTS.md` / `CLAUDE.md` / `.cursor/rules/`), линтер вики (`scripts/wiki_check.py`), защитный скрипт (`scripts/guard.py`) и git-хуки (`.githooks/`). Никакого чужого контекста внутри нет — вы наполняете его своими документами (или учебным пакетом «Вкусомат»).
+Внутри только чистая структура, правила агента (`AGENTS.md` / `CLAUDE.md` / `.cursor/rules/`), линтер вики (`scripts/wiki_check.py`), защитный скрипт (`scripts/guard.py`) и git-хуки (`.githooks/`). Никакого чужого контекста внутри нет — вы клонируете его, отвязываете от стартера, публикуете в свой **Private** репозиторий на GitHub и наполняете своими документами (или учебным пакетом «Вкусомат»).
 
-## Быстрый старт (2 минуты)
+## Быстрый старт (3 минуты)
 
-1. Нажмите вверху GitHub кнопку **Use this template → Create a new repository**, назовите репозиторий (например, `my-analytics-hq`) и обязательно выберите **Private**.
-2. Склонируйте свой приватный репозиторий на компьютер и откройте папку в Cursor (или Claude Code / Codex):
+1. Склонируйте стартовый репозиторий к себе на компьютер в папку `my-analytics-hq`:
    ```bash
-   git clone https://github.com/<ваш-ник>/my-analytics-hq.git
+   git clone https://github.com/zalisher/analytics-wiki-starter.git my-analytics-hq
    cd my-analytics-hq
    ```
-3. Включите локальный git-хук `pre-commit` (проверка секретов и линтер вики перед каждым коммитом):
+2. Отвяжите папку от стартового репозитория (удалите старую историю `.git`), чтобы начать свой чистый репозиторий:
+   - **macOS / Linux:** `rm -rf .git`
+   - **Windows (PowerShell):** `Remove-Item -Recurse -Force .git`
+3. Откройте папку `my-analytics-hq` в Cursor (**File → Open Folder**) → панель **Source Control** (`Cmd+Shift+G` / `Ctrl+Shift+G`):
+   - Нажмите **Initialize Repository**
+   - Нажмите `+` (**Stage All Changes**) → напишите `init analytics repo` → **Commit**
+   - Нажмите **Publish Branch** → выберите **Publish to GitHub private repository**
+4. Включите локальный git-хук `pre-commit` (проверка секретов и линтер вики перед каждым коммитом):
    ```bash
    chmod +x .githooks/pre-commit
    git config core.hooksPath .githooks
-   ```
-4. Проверьте, что линтер работает:
-   ```bash
    python3 scripts/wiki_check.py --check
    ```
 5. Дальше идите по шагам ДЗ 2: заполните `INSTRUCTIONS.md` (бриф и приоритеты), пропишите свой стиль в `AGENTS.md`, установите `scripts/guard.py` в домашнюю папку (`~/.cursor/hooks/guard.py` + `chmod 500`) и загрузите документы в `sources/`.
