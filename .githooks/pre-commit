@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+if git diff --cached --name-only | grep -vE '(^|/)\.env\.example$' | grep -iE '(^|/)\.env(\.|$)|\.(pem|key)$|settings\.local\.json$'; then
+  echo "Blocked: нельзя коммитить .env, ключи или settings.local.json."
+  exit 1
+fi
+
+if git diff --cached | grep -iE '(sk-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{20,}|github_pat_[a-zA-Z0-9_]{20,}|AKIA[0-9A-Z]{16})'; then
+  echo "Blocked: в diff найден токен или API-ключ. Уберите секрет перед коммитом."
+  exit 1
+fi
+
+if [ -f "scripts/wiki_check.py" ]; then
+  python3 scripts/wiki_check.py --check
+fi

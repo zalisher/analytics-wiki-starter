@@ -1,0 +1,10 @@
+---
+description: Rules for maintaining tracker/tasks.md and tracker/questions.md
+alwaysApply: true
+---
+
+# Правила трекера задач и вопросов
+
+- Задачи живут в `tracker/tasks.md` (`T-NNN`), открытые вопросы — в `tracker/questions.md` (`Q-NNN`).
+- Только вертикальные карточки (`Status`, `Context`, `Log`), никаких таблиц.
+- Если пользователь зачеркнул заголовок карточки (`~~...~~`), в следующей сессии перенеси карточку наверх `tracker/archive/YYYY-MM.md`, добавь поле `Outcome`, обнови связанную заметку и удали карточку из `Open`.

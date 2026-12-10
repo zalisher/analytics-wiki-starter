@@ -1,0 +1,10 @@
+#!/bin/sh
+# Шаблон для командного репозитория: запрещает прямой git push в main/master.
+# Чтобы включить: переименуйте файл в .githooks/pre-push и выполните chmod +x .githooks/pre-push
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ] || [ "$remote_ref" = "refs/heads/master" ]; then
+    echo "Blocked: прямой push в main/master запрещён. Пушьте ветку и открывайте PR."
+    exit 1
+  fi
+done
+exit 0
